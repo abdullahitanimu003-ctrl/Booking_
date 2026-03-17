@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Voting System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: background-color 1s, color 1s;
+        }
+
+        .container {
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 12px;
+            margin: 6px 0;
+            width: 170px;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #555;
+        }
+
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        #timer {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @media(max-width:500px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Student Voting</h2>
+        <p>Choose your candidate</p>
+        <button onclick="vote('A')" id="btnA">Candidate A</button><br>
+        <button onclick="vote('B')" id="btnB">Candidate B</button><br>
+        <button onclick="vote('C')" id="btnC">Candidate C</button>
+        <div class="results">
+            <h3>Results</h3>
+            <p>A: <span id="voteA">0</span></p>
+            <p>B: <span id="voteB">0</span></p>
+            <p>C: <span id="voteC">0</span></p>
+        </div>
+        <p id="timer">Voting Starts Soon</p>
+    </div>
+    <script>
+    let votes = { A: 0, B: 0, C: 0 }
+let hasVoted = false
+let votingOpen = true  
+let time = 60
+toggleButtons(true)
+
+function vote(c) {
+    if (!votingOpen) return
+
+    if (hasVoted) {
+        alert("You have already voted")
+        return
+    }
+
+    votes[c]++
+    document.getElementById("vote" + c).innerText = votes[c]
+    hasVoted = true
+}
+
+function toggleButtons(state) {
+    ["btnA", "btnB", "btnC"].forEach(id => {
+        document.getElementById(id).disabled = !state
+    })
+}
+
+function updateVoting() {
+    let timer = document.getElementById("timer")
+    time--
+
+    if (votingOpen) {
+        timer.innerText = "Voting Open: " + time + "s"
+    } else {
+        timer.innerText = "Voting Closed: " + time + "s"
+    }
+
+    if (time <= 0) {
+        votingOpen = !votingOpen
+        toggleButtons(votingOpen)
+
+        if (votingOpen) {
+            hasVoted = false 
+        }
+
+        time = 60
+    }
+}
+
+let colors = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"]
+let i = 0
+
+function changeColor() {
+    document.body.style.backgroundColor = colors[i]
+    document.body.style.color = colors[i]
+    i = (i + 1) % colors.length
+}
+
+changeColor()
+
+setInterval(changeColor, 60000)
+setInterval(updateVoting, 1000)
+</script>
+
+</body>
+
+</html>
